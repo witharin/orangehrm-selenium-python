@@ -1,0 +1,48 @@
+name: UI Tests  # name shown in the GitHub Actions tab
+
+on:                       # events that start this workflow
+  push:
+    branches: [main]      # every push to main
+  pull_request:
+    branches: [main]      # every pull request into main
+  workflow_dispatch:      # "Run workflow" button
+  schedule:
+    - cron: "30 20 * * *" # nightly at 20:30 UTC (02:00 IST)
+
+permissions:
+  contents: read          # the job only needs to read the code
+
+concurrency:              # one run at a time, because the demo site is shared
+  group: ui-tests
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest  # Linux machine with Google Chrome preinstalled
+    timeout-minutes: 30     # stop a hung run
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip          # reuse downloaded packages between runs
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest           # headless by default
+        env:
+          TIMEOUT: "60"       # the public demo can be slow
+
+      - name: Upload test reports
+        if: ${{ !cancelled() }}  # upload after failures too
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: reports/
+          retention-days: 14
