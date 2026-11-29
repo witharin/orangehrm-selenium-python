@@ -1,3 +1,4 @@
+![UI Tests](https://github.com/YOUR-USERNAME/orangehrm-selenium-python/actions/workflows/ui-tests.yml/badge.svg)
 # OrangeHRM UI Automation
 
 Selenium + Python + pytest + Page Object Model. 30 tests across login, dashboard,
