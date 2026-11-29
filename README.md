@@ -79,8 +79,9 @@ reports/      Generated output (git-ignored)
 ## Verification status and limits
 
 - Verified against a **self-hosted OrangeHRM OS 5.8** with headless Chrome on Linux.
-- **Not yet run against the public demo.** It is shared: other users can change the
-  password, language or data, and it can be slow. Raise `TIMEOUT` if needed.
+- Runs in **GitHub Actions** (Ubuntu) against the **public demo**.
+- The public demo is shared: other users can change the password, language or data, and it can be slow, so occasional timeouts are possible. 
+  Raise `TIMEOUT` if needed.
 - Tests assert English text.
 - A self-hosted instance needs two things first: a saved Leave Period
   (Leave > Configure > Leave Period) and a login that is not forced to change
