@@ -2,3 +2,4 @@ selenium==4.54.0        # browser automation (Selenium Manager downloads the mat
 pytest==9.1.1           # test runner
 pytest-html==4.2.0      # single-file HTML report
 allure-pytest==2.16.2   # raw results for Allure reports
+requests==2.34.2         # HTTP client for API tests

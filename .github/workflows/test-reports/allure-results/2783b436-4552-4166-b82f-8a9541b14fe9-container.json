@@ -1,0 +1,1 @@
+{"uuid": "2b976cde-b0a7-45dc-94b2-2d0e97cd4b4b", "children": ["bd977b0a-39b0-497e-9fbb-08f25364fb89"], "befores": [{"name": "created_employee", "status": "passed", "start": 1795974508908, "stop": 1795974516529}], "afters": [{"name": "created_employee::<lambda>", "start": 1795974519716}], "start": 1795974508908, "stop": 1795974519716}
